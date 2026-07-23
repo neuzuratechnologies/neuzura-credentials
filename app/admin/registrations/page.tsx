@@ -94,6 +94,7 @@ export default function AdminRegistrationsPage() {
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">Date</th>
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">Status</th>
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">Attendance</th>
+                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -120,6 +121,16 @@ export default function AdminRegistrationsPage() {
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium capitalize text-foreground">
                           {r.attendance_status}
                         </span>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          onClick={() =>
+                            window.location.href = `/admin/credentials/new?registration=${r.id}`
+                          }
+                          className="rounded-lg bg-primary px-3 py-2 text-xs font-medium text-white transition hover:opacity-90"
+                        >
+                          Create Credential
+                        </button>
                       </td>
                     </tr>
                   );

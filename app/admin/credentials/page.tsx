@@ -98,7 +98,7 @@ export default function AdminCredentialsPage() {
     setSaving(true);
     try {
       const supabase = getBrowserClient();
-      const verificationUrl = `${window.location.origin}/credential/`;
+      const verificationUrl = "https://verify.neuzura.com/credential/";
 
       if (editing) {
         const { error } = await supabase.from('credentials').update({
@@ -174,7 +174,9 @@ export default function AdminCredentialsPage() {
         issueDate: cred.issue_date,
         credentialId: cred.public_id,
         issuedBy: 'Neuzura Technologies',
-        verificationUrl: cred.verification_url || `${window.location.origin}/credential/${cred.public_id}`,
+        verificationUrl:
+          cred.verification_url ||
+          `${process.env.NEXT_PUBLIC_VERIFY_URL}/credential/${cred.public_id}`,
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

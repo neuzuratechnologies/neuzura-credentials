@@ -85,7 +85,7 @@ export default function CredentialVerificationPage() {
               credential_id: cred.public_id,
               status: 'revoked',
               issued_by: NEUZURA_ORG.name,
-              verification_url: cred.verification_url || `${window.location.origin}/credential/${cred.public_id}`,
+              verification_url: cred.verification_url || `https://verify.neuzura.com/credential/${cred.public_id}`,
               verification_count: 0,
               template_config: null,
             });
@@ -112,7 +112,7 @@ export default function CredentialVerificationPage() {
             credential_id: cred.public_id,
             status: cred.status as PublicCredentialVerification['status'],
             issued_by: NEUZURA_ORG.name,
-            verification_url: `${window.location.origin}/credential/${cred.public_id}`,
+            verification_url: `https://verify.neuzura.com/credential/${cred.public_id}`,
             verification_count: 0,
             template_config: null,
           });

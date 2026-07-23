@@ -90,7 +90,7 @@ export default function MyCredentialsPage() {
         issueDate: cred.issue_date,
         credentialId: cred.public_id,
         issuedBy: 'Neuzura Technologies',
-        verificationUrl: cred.verification_url || `${window.location.origin}/credential/${cred.public_id}`,
+        verificationUrl: cred.verification_url || `https://verify.neuzura.com/credential/${cred.public_id}`,
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -184,7 +184,7 @@ export default function MyCredentialsPage() {
                 onDownload={() => handleDownload(cred)}
                 onVerify={() => window.open(`/credential/${cred.public_id}`, '_blank')}
                 onShare={() => {
-                  navigator.clipboard?.writeText(cred.verification_url || `${window.location.origin}/credential/${cred.public_id}`);
+                  navigator.clipboard?.writeText(cred.verification_url || `https://verify.neuzura.com/credential/${cred.public_id}`);
                   toast.success('Link copied');
                 }}
               />
